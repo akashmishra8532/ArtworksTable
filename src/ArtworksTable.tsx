@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
 import { Button } from "primereact/button";
@@ -177,7 +177,7 @@ export default function ArtworksTable() {
                     <div className="flex gap-2">
                         <InputNumber
                             value={rowsToSelect}
-                            onValueChange={(e) => setRowsToSelect(e.value)}
+                            onValueChange={(e) => setRowsToSelect(e.value ?? null)}
                             mode="decimal"
                             min={1}
                             max={total}
@@ -207,6 +207,7 @@ export default function ArtworksTable() {
                 selection={selectedThisPage}
                 onSelectionChange={(e) => onSelectionChange(e.value)}
                 lazy
+                selectionMode="multiple"
             >
                 <Column
                     selectionMode="multiple"
